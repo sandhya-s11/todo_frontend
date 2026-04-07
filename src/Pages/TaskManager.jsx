@@ -3,7 +3,7 @@ import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 
-const API = 'http://localhost:5000/tasks';
+const API = (import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/tasks';
 
 const Avatar = ({ name }) => {
   const initials = name ? name.slice(0, 2).toUpperCase() : '??';
